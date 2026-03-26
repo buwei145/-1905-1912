@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>启明：1905-1912</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&display=swap">
+    <style>
+        /* 基础重置 */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        /* 全局变量 */
+        :root {
+            --primary-color: #8b0000;
+            --primary-dark: #5a0000;
+            --primary-light: #c53030;
+            --paper-color: #f8f3e9;
+            --paper-border: #d4c8b0;
+            --ink-color: #2c1810;
+            --ink-light: #5a4639;
+            --accent-gold: #b8860b;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-medium: rgba(0, 0, 0, 0.2);
+            --shadow-dark: rgba(0, 0, 0, 0.4);
+        }
+        
+        /* 主体样式 */
+        body { 
+            background: linear-gradient(135deg, #1a0f0a 0%, #2c1810 100%);
+            color: var(--ink-color); 
+            line-height: 1.6;
+            display: flex; 
+            justify-content: center; 
+            align-items: flex-start; 
+            min-height: 100vh;
+            padding: 20px 0;
+            overflow-x: hidden;
+            font-family: 'Noto Serif SC', serif;
+            position: relative;
+        }
+        
+        /* 背景装饰元素 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 0, 0, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(184, 134, 11, 0.05) 0%, transparent 20%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.03"><rect fill="%232c1810" width="100" height="100"/></svg>');
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* 主容器 */
+        .container, .cover-container { 
+            width: 98%; 
+            background: var(--paper-color);
+            padding: 40px; 
+            border-radius: 8px; 
+            box-shadow: 
+                0 10px 30px var(--shadow-dark),
+                0 0 0 1px rgba(212, 200, 176, 0.3),
+                inset 0 0 30px rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--paper-border); 
+            max-width: none; 
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* 纸张纹理效果 */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, transparent 79px, #abced4 79px, #abced4 81px, transparent 81px),
+                linear-gradient(#eee .1em, transparent .1em);
+            background-size: 100% 1.2em;
+            opacity: 0.15;
+            pointer-events: none;
+            border-radius: 8px;
+            z-index: 0;
+        }
+        
+        /* 内容层级 */
+        .container > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cover-container { 
+            text-align: center; 
+            padding: 60px; 
+            background: linear-gradient(135deg, #f8f3e9 0%, #efe5d0 100%);
+        }
+        
+        /* 标题样式 */
+        h1 { 
+            text-align: center; 
+            color: var(--primary-color); 
+            margin-bottom: 30px; 
+            font-size: 42px; 
+            font-weight: 900;
+            border-bottom: 3px solid var(--primary-color); 
+            padding-bottom: 20px;
+            font-family: 'Ma Shan Zheng', cursive;
+            text-shadow: 2px 2px 4px var(--shadow-light);
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -3px;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+        
+        .cover-title { 
+            color: var(--primary-color); 
+            font-size: 84px; 
+            letter-spacing: 12px; 
+            text-shadow: 4px 4px 8px var(--shadow-medium); 
+            margin-bottom: 40px; 
+            border-bottom: 3px solid var(--primary-color); 
+            padding-bottom: 30px;
+            font-family: 'Ma Shan Zheng', cursive;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .scene-title { 
+            color: var(--primary-dark); 
+            font-weight: 700; 
+            margin: 40px 0 20px; 
+            font-size: 36px; 
+            font-family: 'Ma Shan Zheng', cursive;
+            position: relative;
+            /* 移除了直角引号装饰，保留中括号即可 */
+        }
+        
+        /* 内容样式 */
+        .content, .scene-content, .character-description, .letter, .scene-dialogue { 
+            margin-bottom: 40px; 
+            text-indent: 2em; 
+            line-height: 1.8; 
+            font-size: 28px;
+            color: var(--ink-color);
+            text-align: justify;
+        }
+        
+        .scene-dialogue { 
+            font-style: italic; 
+            text-align: center; 
+            text-indent: 0; 
+            padding: 25px 0;
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 30px;
+            color: var(--primary-dark);
+            background: linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.05), transparent);
+            border-radius: 5px;
+            position: relative;
+        }
+        
+        .scene-dialogue::before,
+        .scene-dialogue::after {
+            content: "❝";
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 40px;
+            color: var(--primary-light);
+            opacity: 0.6;
+        }
+        
+        .scene-dialogue::after {
+            content: "❞";
+            left: auto;
+            right: 20px;
+            top: auto;
+            bottom: 10px;
+        }
+        
+        .letter { 
+            font-family: 'Ma Shan Zheng', cursive; 
+            font-style: italic; 
+            background: linear-gradient(135deg, rgba(248, 243, 233, 0.9) 0%, rgba(239, 229, 208, 0.9) 100%);
+            padding: 40px;
+            border-radius: 5px;
+            border-left: 5px solid var(--accent-gold);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .letter::before {
+            content: "✉";
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            font-size: 30px;
+            color: var(--accent-gold);
+            background: var(--paper-color);
+            padding: 0 10px;
+        }
+        
+        /* 人物介绍 */
+        .character-intro { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 40px; 
+            margin-bottom: 50px; 
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(248, 243, 233, 0.9) 0%, rgba(239, 229, 208, 0.9) 100%);
+            border-radius: 10px;
+            border: 1px solid var(--paper-border);
+            box-shadow: 0 5px 15px var(--shadow-light);
+            position: relative;
+        }
+        
+        .character-intro::before {
+            content: "人物档案";
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: var(--paper-color);
+            padding: 5px 20px;
+            color: var(--primary-color);
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 24px;
+            border-radius: 20px;
+            border: 1px solid var(--paper-border);
+        }
+        
+        .character-photo { 
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px var(--shadow-medium);
+            transition: transform 0.3s ease;
+        }
+        
+        .character-photo:hover {
+            transform: scale(1.02);
+        }
+        
+        .character-photo::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 30%, rgba(139, 0, 0, 0.1) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .character-photo img { 
+            width: 280px; 
+            height: 350px; 
+            border-radius: 10px; 
+            border: none; 
+            object-fit: cover;
+            display: block;
+            filter: sepia(0.3) contrast(1.1);
+        }
+        
+        .character-name { 
+            text-align: center; 
+            margin-bottom: 20px; 
+            font-size: 36px; 
+            color: var(--primary-dark);
+            font-family: 'Ma Shan Zheng', cursive;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .character-name::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+        
+        /* 场景过渡效果 */
+        .scene { 
+            opacity: 0; 
+            transform: translateY(30px); 
+            transition: opacity 0.8s ease, transform 0.8s ease; 
+            position: relative;
+        }
+        
+        .scene.active { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+        
+        .hidden { 
+            display: none; 
+        }
+        
+        /* 封面页 */
+        #cover { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: linear-gradient(135deg, #1a0f0a 0%, #2c1810 100%);
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 9999; 
+            cursor: pointer; 
+            overflow: hidden;
+            transition: opacity 0.8s ease;
+        }
+        
+        #cover::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139, 0, 0, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(184, 134, 11, 0.1) 0%, transparent 40%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23f8f3e9" width="100" height="100"/></svg>');
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        /* 进度条 */
+        .progress-bar { 
+            height: 8px; 
+            background: linear-gradient(90deg, #e0d6c0, #d4c8b0); 
+            margin: 40px 0; 
+            border-radius: 4px; 
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px var(--shadow-medium);
+            position: relative;
+        }
+        
+        .progress { 
+            height: 100%; 
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light)); 
+            width: 0%; 
+            transition: width 0.8s ease; 
+            position: relative;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.3);
+        }
+        
+        .progress::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* 图片样式：图片与说明整体居中 */
+        .scene-images { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 30px; 
+            margin: 40px 0; 
+        }
+        
+        .scene-image-single { 
+            display: flex; 
+            justify-content: center; 
+            margin: 40px 0; 
+        }
+        
+        .image-item { 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 250px; 
+            text-align: center; 
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .image-item img { 
+            width: 100%; 
+            max-width: 500px; 
+            height: auto; 
+            border-radius: 8px; 
+            border: 1px solid var(--paper-border); 
+            box-shadow: 0 8px 25px var(--shadow-medium); 
+            object-fit: cover; 
+            min-height: 200px;
+            filter: sepia(0.2) contrast(1.05);
+            transition: all 0.3s ease;
+        }
+        
+        .image-item img:hover {
+            filter: sepia(0.1) contrast(1.1);
+            box-shadow: 0 12px 35px var(--shadow-dark);
+        }
+        
+        .image-caption { 
+            margin-top: 15px; 
+            font-size: 20px; 
+            color: var(--ink-light);
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(212, 200, 176, 0.2);
+            border-radius: 20px;
+        }
+        
+        .image-placeholder { 
+            width: 100%; 
+            height: 200px; 
+            background: linear-gradient(135deg, #e0d6c0, #d4c8b0); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            border: 2px dashed var(--paper-border); 
+            color: var(--primary-color); 
+            font-style: italic; 
+            font-size: 24px;
+        }
+        
+        /* 场景特定图片样式 */
+        #scene1 .scene-images { 
+            display: flex; 
+            flex-wrap: nowrap; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        
+        #scene1 .image-item { 
+            flex: 1; 
+            margin: 0 15px; 
+            max-width: 45%; 
+        }
+        
+        #scene6 .image-item img, #scene7 .image-item img { 
+            max-width: 650px; 
+        }
+        
+        #scene10 .scene-images-vertical { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 40px; 
+            margin: 40px 0; 
+        }
+        
+        #scene10 .scene-images-vertical .image-item { 
+            width: 100%; 
+            max-width: 650px; 
+        }
+        
+        #scene10 .scene-images-vertical .image-item img { 
+            max-width: 100%; 
+            width: 100%; 
+        }
+        
+        /* 按钮样式 */
+        .btn { 
+            display: block; 
+            width: 100%; 
+            max-width: 400px; 
+            margin: 40px auto; 
+            padding: 18px 25px; 
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%); 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 28px; 
+            text-align: center; 
+            transition: all 0.3s ease; 
+            text-decoration: none; 
+            font-family: 'Ma Shan Zheng', cursive;
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover { 
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%); 
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139, 0, 0, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(139, 0, 0, 0.3);
+        }
+        
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+            transition: all 0.5s ease;
+        }
+        
+        .btn:hover::after {
+            left: 120%;
+        }
+        
+        .btn-small { 
+            width: auto; 
+            max-width: 280px; 
+            display: inline-block; 
+            margin: 20px; 
+            font-size: 24px; 
+            padding: 15px 20px;
+        }
+        
+        .back-btn { 
+            background: transparent; 
+            color: var(--primary-color); 
+            border: 2px solid var(--primary-color); 
+            margin-top: 40px;
+            background: rgba(139, 0, 0, 0.05);
+        }
+        
+        .back-btn:hover { 
+            background: rgba(139, 0, 0, 0.1); 
+        }
+        
+        .button-container { 
+            text-align: center; 
+            margin-top: 50px; 
+        }
+        
+        /* 选项样式 */
+        .option, .modal-option, .reflection-option, .simple-modal-option { 
+            margin: 25px 0; 
+            padding: 20px 25px; 
+            background: linear-gradient(135deg, rgba(248, 243, 233, 0.9) 0%, rgba(239, 229, 208, 0.9) 100%); 
+            border-left: 5px solid var(--primary-color); 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            border-radius: 6px; 
+            font-size: 28px;
+            box-shadow: 0 3px 10px var(--shadow-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option:hover, .modal-option:hover, .reflection-option:hover, .simple-modal-option:hover { 
+            background: linear-gradient(135deg, rgba(239, 229, 208, 0.9) 0%, rgba(230, 219, 196, 0.9) 100%); 
+            transform: translateX(8px);
+            box-shadow: 0 5px 15px var(--shadow-medium);
+            border-left-color: var(--primary-light);
+        }
+        
+        .option-desc, .modal-option-desc { 
+            font-size: 24px; 
+            color: var(--ink-light); 
+            margin-top: 10px; 
+            font-style: italic; 
+        }
+        
+        .simple-modal-option { 
+            display: inline-block; 
+            width: auto; 
+            max-width: 90%; 
+            text-align: center; 
+            padding: 20px 30px; 
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        
+        .reflection-options { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 25px; 
+            margin-top: 40px; 
+        }
+        
+        #scene11 .reflection-options { 
+            flex-direction: row; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+        }
+        
+        #scene11 .reflection-option { 
+            width: auto; 
+            flex: 0 1 auto; 
+            min-width: 200px; 
+            text-align: center; 
+            border-left: none;
+            border-top: 3px solid var(--primary-color);
+        }
+        
+        /* 弹窗样式 */
+        .modal-overlay, .simple-modal-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0, 0, 0, 0.85); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 1000; 
+            opacity: 0; 
+            visibility: hidden; 
+            transition: all 0.4s ease;
+            overflow: hidden;
+            backdrop-filter: blur(3px);
+        }
+        
+        .modal-overlay.active, .simple-modal-overlay.active { 
+            opacity: 1; 
+            visibility: visible; 
+        }
+        
+        .modal-content, .simple-modal-content { 
+            background: linear-gradient(135deg, #f8f3e9 0%, #efe5d0 100%); 
+            padding: 50px; 
+            border-radius: 10px; 
+            box-shadow: 
+                0 20px 60px var(--shadow-dark),
+                0 0 0 1px rgba(212, 200, 176, 0.5),
+                inset 0 0 40px rgba(255, 255, 255, 0.1); 
+            max-width: 800px; 
+            width: 90%; 
+            transform: translateY(-60px) scale(0.95); 
+            transition: transform 0.4s ease; 
+            position: relative;
+            border: 1px solid var(--paper-border);
+        }
+        
+        .modal-overlay.active .modal-content, .simple-modal-overlay.active .simple-modal-content { 
+            transform: translateY(0) scale(1); 
+        }
+        
+        .modal-content::before, .simple-modal-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, transparent 79px, rgba(171, 206, 212, 0.3) 79px, rgba(171, 206, 212, 0.3) 81px, transparent 81px),
+                linear-gradient(#eee .1em, transparent .1em);
+            background-size: 100% 1.2em;
+            opacity: 0.2;
+            pointer-events: none;
+            border-radius: 10px;
+        }
+        
+        .modal-title { 
+            color: var(--primary-color); 
+            font-size: 36px; 
+            margin-bottom: 30px; 
+            text-align: center; 
+            border-bottom: 3px solid var(--primary-color); 
+            padding-bottom: 20px;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        
+        .close-modal { 
+            position: absolute; 
+            top: 20px; 
+            right: 20px; 
+            background: none; 
+            border: none; 
+            font-size: 30px; 
+            cursor: pointer; 
+            color: var(--primary-color); 
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-modal:hover { 
+            color: var(--primary-light); 
+            background: rgba(139, 0, 0, 0.1);
+            transform: rotate(90deg);
+        }
+        
+        .simple-modal-content { 
+            text-align: center; 
+        }
+        
+        /* 结局和总结样式 */
+        .ending, .final-chapter, .historical-note, .summary-page { 
+            margin: 50px 0; 
+            padding: 40px; 
+            background: linear-gradient(135deg, rgba(248, 243, 233, 0.9) 0%, rgba(239, 229, 208, 0.9) 100%); 
+            border: 1px solid var(--paper-border); 
+            border-radius: 10px; 
+            box-shadow: 0 10px 30px var(--shadow-light);
+            position: relative;
+        }
+        
+        .ending::before, .final-chapter::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 30px;
+            background: var(--paper-color);
+            padding: 5px 20px;
+            color: var(--primary-color);
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 24px;
+            border-radius: 20px;
+            border: 1px solid var(--paper-border);
+        }
+        
+        .ending::before {
+            content: "结局";
+        }
+        
+        .final-chapter::before {
+            content: "终章";
+        }
+        
+        .ending-title, .summary-title { 
+            color: var(--primary-color); 
+            font-weight: bold; 
+            font-size: 36px; 
+            text-align: center; 
+            margin-bottom: 30px; 
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        
+        .summary-title { 
+            margin-bottom: 40px; 
+        }
+        
+        .references { 
+            margin-top: 50px; 
+            padding-top: 30px; 
+            border-top: 2px solid var(--paper-border); 
+        }
+        
+        .references-title { 
+            color: var(--primary-color); 
+            font-size: 32px; 
+            margin-bottom: 25px; 
+            text-align: center; 
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        
+        .reference-list { 
+            font-size: 22px; 
+            line-height: 1.6; 
+        }
+        
+        .reference-item { 
+            margin-bottom: 20px; 
+            text-indent: -2em; 
+            padding-left: 2em; 
+            color: var(--ink-light);
+        }
+        
+        .footer { 
+            text-align: center; 
+            margin-top: 60px; 
+            font-size: 22px; 
+            color: var(--ink-light); 
+            border-top: 1px solid var(--paper-border); 
+            padding-top: 30px; 
+            font-style: italic;
+        }
+        
+        /* 移除点击提示，不再需要 */
+        
+        /* 卷轴装饰效果 */
+        .scroll-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .scroll-decoration::before,
+        .scroll-decoration::after {
+            content: "";
+            position: absolute;
+            width: 50px;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(44, 24, 16, 0.8), transparent);
+        }
+        
+        .scroll-decoration::before {
+            left: 0;
+            top: 0;
+        }
+        
+        .scroll-decoration::after {
+            right: 0;
+            top: 0;
+            background: linear-gradient(90deg, transparent, rgba(44, 24, 16, 0.8));
+        }
+        
+        /* 音频控制按钮 */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            font-size: 24px;
+        }
+        
+        .audio-control:hover {
+            background: var(--primary-light);
+            transform: scale(1.1);
+        }
+        
+        .audio-control.muted {
+            background: var(--ink-light);
+        }
+        
+        /* 历史时间线指示器 */
+        .timeline {
+            position: fixed;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 50;
+        }
+        
+        .timeline-marker {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--paper-color);
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .timeline-marker:hover {
+            transform: scale(1.3);
+            background: var(--primary-light);
+        }
+        
+        .timeline-marker.active {
+            background: var(--primary-color);
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        .timeline-marker::after {
+            content: attr(data-year);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--paper-color);
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            border: 1px solid var(--paper-border);
+        }
+        
+        .timeline-marker:hover::after {
+            opacity: 1;
+        }
+        
+        /* 翻页效果 */
+        .page-turn {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            font-size: 30px;
+            opacity: 0.7;
+        }
+        
+        .page-turn:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        .page-turn.prev {
+            right: auto;
+            left: 20px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container, .cover-container { padding: 25px; width: 98%; }
+            h1 { font-size: 36px; }
+            .cover-title { font-size: 52px; letter-spacing: 6px; }
+            .content, .scene-content, .character-description, .letter, .scene-dialogue, .option, .modal-option, .reflection-option, .simple-modal-option, .btn { font-size: 24px; }
+            .scene-title { font-size: 30px; }
+            .character-photo img { width: 200px; height: 250px; }
+            .scene-images, #scene1 .scene-images { flex-direction: column; align-items: center; }
+            .image-item, #scene1 .image-item { width: 100%; max-width: 320px; margin: 15px 0; }
+            .btn-small { display: block; margin: 15px auto; width: 100%; max-width: 280px; }
+            .button-container { flex-direction: column; align-items: center; }
+            #scene11 .reflection-options { flex-direction: column; align-items: center; }
+            #scene11 .reflection-option { width: 100%; max-width: 320px; }
+            .modal-content, .simple-modal-content { padding: 30px; width: 95%; }
+            .modal-option-desc { font-size: 20px; }
+            .references-title { font-size: 22px; }
+            .reference-list { font-size: 18px; }
+            #scene6 .image-item img, #scene7 .image-item img, #scene10 .scene-images-vertical .image-item { max-width: 100%; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 32px; }
+            .cover-title { font-size: 40px; letter-spacing: 4px; }
+            .content, .scene-content, .character-description, .letter, .scene-dialogue, .option, .modal-option, .reflection-option, .simple-modal-option, .btn { font-size: 22px; }
+            .modal-title { font-size: 30px; }
+            .modal-option, .simple-modal-option { font-size: 22px; padding: 15px 20px; }
+            .modal-option-desc { font-size: 18px; }
+            .references-title { font-size: 26px; }
+            .reference-list { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景装饰元素 -->
+    <div class="scroll-decoration"></div>
+    
+    <!-- 音频控制按钮 -->
+    <div class="audio-control" onclick="toggleAudio()">♪</div>
+    
+    <!-- 历史时间线 -->
+    <div class="timeline">
+        <div class="timeline-marker active" data-year="1905" onclick="showScene('scene1')"></div>
+        <div class="timeline-marker" data-year="1906" onclick="showScene('scene2')"></div>
+        <div class="timeline-marker" data-year="1907" onclick="showScene('scene3')"></div>
+        <div class="timeline-marker" data-year="1910" onclick="showScene('scene4')"></div>
+        <div class="timeline-marker" data-year="1911" onclick="showScene('scene5')"></div>
+        <div class="timeline-marker" data-year="1911" onclick="showScene('scene6')"></div>
+        <div class="timeline-marker" data-year="1911" onclick="showScene('scene7')"></div>
+        <div class="timeline-marker" data-year="1911" onclick="showScene('scene8')"></div>
+        <div class="timeline-marker" data-year="1911" onclick="showScene('scene9')"></div>
+        <div class="timeline-marker" data-year="1912" onclick="showScene('scene10')"></div>
+    </div>
+    
+    <!-- 翻页按钮 -->
+    <div class="page-turn prev" onclick="goBack()">‹</div>
+    <div class="page-turn next" onclick="goForward()">›</div>
+    
+    <!-- 封面页 -->
+    <div id="cover">
+        <div class="cover-container">
+            <div class="cover-title">启明：1905-1912</div>
+            <!-- 移除了点击提示 -->
+        </div>
+    </div>
+
+    <!-- 弹窗对话框 -->
+    <div id="scene1-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('scene1-modal')">×</button>
+            <h2 class="modal-title">请做出你的选择</h2>
+            <div class="modal-options">
+                <div class="modal-option" onclick="selectOption('scene1', 'A')">
+                    <strong>A：革命虽显激进，却是破旧立新之猛药。</strong>
+                    <div class="modal-option-desc">设法接触在日的同盟会成员，深入了解其思想。</div>
+                </div>
+                <div class="modal-option" onclick="selectOption('scene1', 'B')">
+                    <strong>B：暴力革命代价过大，易引外患。国之振兴，或应寻求体制内改良之路。</strong>
+                    <div class="modal-option-desc">继续专注于法政学业，关注国内朝廷动向。</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="scene4-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('scene4-modal')">×</button>
+            <h2 class="modal-title">请做出你的选择</h2>
+            <div class="modal-options">
+                <div class="modal-option" onclick="selectOption('scene4', 'A')">
+                    <strong>A：清廷已无可救药！</strong>
+                    <div class="modal-option-desc">你当夜焚毁所有立宪文书，决意转向革命。</div>
+                </div>
+                <div class="modal-option" onclick="selectOption('scene4', 'B')">
+                    <strong>B：立宪之路虽阻，但仍是正途。</strong>
+                    <div class="modal-option-desc">需更加努力，在体制内推动变革。</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="scene5-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('scene5-modal')">×</button>
+            <h2 class="modal-title">请做出你的选择</h2>
+            <div class="modal-options">
+                <div class="modal-option" onclick="selectOption('scene5', 'A')">
+                    <strong>A：悲愤交加！挚友已为国洒尽热血，朝廷仍固守私利。还有什么可留恋的？决意投身革命！</strong>
+                </div>
+                <div class="modal-option" onclick="selectOption('scene5', 'B')">
+                    <strong>B：心痛不已，但革命损失惨重，恐非良策。暂且观望，从长计议。</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="scene6-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('scene6-modal')">×</button>
+            <h2 class="modal-title">请做出你的选择</h2>
+            <div class="modal-options">
+                <div class="modal-option" onclick="selectOption('scene6', 'A')">
+                    <strong>A：立即行动！利用你的身份和人脉，秘密联络湖北新军中的革命党人，为起义做准备。</strong>
+                </div>
+                <div class="modal-option" onclick="selectOption('scene6', 'B')">
+                    <strong>B：时机虽至，但风险巨大。先撰写文章制造舆论，等待更稳妥的时机。</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 简单弹窗 -->
+    <div id="scene2-modal" class="simple-modal-overlay"><div class="simple-modal-content"><div class="simple-modal-option" onclick="selectSimpleOption('scene2')">投身新政</div></div></div>
+    <div id="scene3-modal" class="simple-modal-overlay"><div class="simple-modal-content"><div class="simple-modal-option" onclick="selectSimpleOption('scene3')">接受林觉民所赠《革命军》，"他日殊途同归，必共饮于神州新天地"。</div></div></div>
+    <div id="scene7-modal" class="simple-modal-overlay"><div class="simple-modal-content"><div class="simple-modal-option" onclick="selectSimpleOption('scene7')">乘胜追击，新建共和</div></div></div>
+    <div id="scene8-modal" class="simple-modal-overlay"><div class="simple-modal-content"><div class="simple-modal-option" onclick="selectSimpleOption('scene8')">率部与北洋军激战</div></div></div>
+    <div id="scene9-modal" class="simple-modal-overlay"><div class="simple-modal-content"><div class="simple-modal-option" onclick="selectSimpleOption('scene9')">以身殉国</div></div></div>
+    <div id="scene10-modal" class="simple-modal-overlay"><div class="simple-modal-content"><div class="simple-modal-option" onclick="selectSimpleOption('scene10')">继续</div></div></div>
+    <div id="final_chapter-modal" class="simple-modal-overlay"><div class="simple-modal-content"><div class="simple-modal-option" onclick="selectSimpleOption('final_chapter')">革命尚未成功，同志仍需努力</div></div></div>
+
+    <div class="container">
+        <h1>启明：1905-1912</h1>
+        
+        <!-- 人物介绍 -->
+        <div id="intro" class="scene hidden">
+            <audio id="intro-audio" preload="auto"><source src="https://s3plus.meituan.net/opapisdk/op_ticket_1_885190757_1762235382611_qdqqd_r71wgk.m4a" type="audio/mpeg">您的浏览器不支持音频元素。</audio>
+            
+            <div class="character-intro">
+                <div class="character-photo">
+                    <img src="https://img.cdn1.vip/i/692902fd20297_1764295421.webp" alt="夏启明" onerror="handleImageError(this)">
+                    <div class="image-placeholder" style="display:none;">夏启明画像</div>
+                </div>
+                <div class="character-details">
+                    <h2 class="character-name">夏启明，字梦醒</h2>
+                    <div class="character-description">
+                        湖北武昌人，生于1885年。父亲夏维翰为武昌当地颇具声望的实业家，早年投资缫丝厂与布厂，后兴办火柴公司，深受"实业救国"思潮影响。你自幼聪颖好学，受新思潮影响，立志救国图存。时值家国危难，你怀揣救国之梦，于1905年官派东渡，前往日本学习法政。性格沉稳，思虑周全，既有传统文人的忧国忧民情怀，又具备现代知识分子的理性思维。
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar"><div class="progress" id="global-progress"></div></div>
+            <button class="btn" onclick="showScene('scene1')">开始你的抉择</button>
+        </div>
+        
+        <!-- 场景1 -->
+        <div id="scene1" class="scene hidden">
+            <h2 class="scene-title">【场景一：东京，1905年秋】</h2>
+            <div class="content">
+                <p>最近留日学生中传闻革命家孙中山要在日本建立一个什么革命政党，叫做中国同盟会，以"驱除鞑虏，恢复中华，创立民国，平均地权"为纲领。你也偶然间拿到了同盟会的机关报《民报》，读到孙中山提出民族、民权、民生三大主义。字里行间的热血与决绝让你心潮澎湃，但"革命"二字背后的流血与动荡，又让你心生疑虑。</p>
+            </div>
+            
+            <div class="scene-images">
+                <div class="image-item">
+                    <img src="https://img.cdn1.vip/i/692902fbac354_1764295419.webp" alt="民报" title="民报" onerror="handleImageError(this)">
+                    <div class="image-placeholder" style="display:none;">《民报》 - 同盟会机关报</div>
+                    <div class="image-caption">《民报》 - 同盟会机关报</div>
+                </div>
+                <div class="image-item">
+                    <img src="https://img.cdn1.vip/i/6929044345663_1764295747.webp" alt="孙中山及其题词" title="孙中山及其题词" onerror="handleImageError(this)">
+                    <div class="image-placeholder" style="display:none;">孙中山及其题词</div>
+                    <div class="image-caption">孙中山及其题词</div>
+                </div>
+            </div>
+            
+            <!-- 移除了点击提示 -->
+            <button class="btn back-btn" onclick="goBack()">返回</button>
+        </div>
+        
+        <!-- 场景2 -->
+        <div id="scene2" class="scene hidden">
+            <h2 class="scene-title">【场景二：东京，1906年】</h2>
+            <div class="content">
+                <p>你读到《顺天时报》中的国内上谕，宣布进行"新政"以及新政的一系列举措：</p>
+                <ul>
+                    <li>改革官制，改总理各国事务衙门为外务部，新设商部、学部和巡警部等中央机构;</li>
+                    <li>编练新军，拟在全国编练新军36镇，并要求各省设立督练公所;</li>
+                    <li>倡导创办工商企业，颁布了一系列工商业规章和奖励实业办法;</li>
+                    <li>推行教育改革，废除科举，兴办学堂，建立起一套较为完整的学校制度等。</li>
+                </ul>
+                <p>你感到一阵振奋，认为这是清政府自上而下变革的正确信号，证明其仍有革新图强的意愿。</p>
+            </div>
+            
+            <div class="scene-image-single">
+                <div class="image-item">
+                    <img src="https://img.cdn1.vip/i/6929031e34f39_1764295454.webp" alt="奏定学堂章程" title="奏定学堂章程" onerror="handleImageError(this)">
+                    <div class="image-placeholder" style="display:none;">奏定学堂章程</div>
+                    <div class="image-caption">奏定学堂章程</div>
+                </div>
+            </div>
+            
+            <!-- 移除了点击提示 -->
+            <button class="btn back-btn" onclick="goBack()">返回</button>
+        </div>
+        
+        <!-- 场景3 -->
+        <div id="scene3" class="scene hidden">
+            <audio id="scene3-audio" preload="auto"><source src="https://s3plus.meituan.net/opapisdk/op_ticket_1_885190757_1762235308792_qdqqd_n39sq7.m4a" type="audio/mpeg">您的浏览器不支持音频元素。</audio>
+            
+            <h2 class="scene-title">【场景三：横滨港口，1907年春】</h2>
+            <div class="content">
+                <p>你决定回国参与新政，改造出一个新天地，在日记中你写道："破旧立新，当以宪政为舟楑。"1907年归国前，你在横滨港口遇见一位眼神清澈、充满朝气的年轻学子林觉民。他正要赴日留学。你们相谈甚欢，从国家前途谈到个人理想。虽然你倾向于维新立宪，他更向往共和革命，但救国之志别无二致。临别时，你们约定，他日回国，再共论天下事。他送给你一本《革命军》。</p>
+            </div>
+            
+            <div class="scene-image-single">
+                <div class="image-item">
+                    <img src="https://img.cdn1.vip/i/692902f6ef02e_1764295414.jpg" alt="革命军" title="革命军" onerror="handleImageError(this)">
+                    <div class="image-placeholder" style="display:none;">《革命军》书影</div>
+                    <div class="image-caption">《革命军》书影</div>
+                </div>
+            </div>
+            
+            <!-- 移除了点击提示 -->
+            <button class="btn back-btn" onclick="goBack()">返回</button>
+        </div>
+        
+        <!-- 场景4 -->
+        <div id="scene4" class="scene hidden">
+            <h2 class="scene-title">【场景四：北京，1910年】</h2>
+            <div class="content">
+                <p>回国后，你任湖北咨议局秘书，三次参与各省请愿速开国会运动。1910年第四次请愿遭清廷严厉弹压，你目睹代表被押解回籍，更加对清廷产生怀疑。</p>
+            </div>
+            
+            <div class="scene-image-single">
+                <div class="image-item">
+                    <img src="https://img.cdn1.vip/i/692902f71b25a_1764295415.webp" alt="请愿" title="请愿" onerror="handleImageError(this)">
+                    <div class="image-placeholder" style="display:none;">速开国会请愿运动</div>
+                    <div class="image-caption">速开国会请愿运动</div>
+                </div>
+            </div>
+            
+            <!-- 移除了点击提示 -->
+            <button class="btn back-btn" onclick="goBack()">返回</button>
+        </div>
+        
+        <!-- 场景5 -->
+        <div id="scene5" class="scene hidden">
+            <h2 class="scene-title">【场景五：武昌，1911年5月】</h2>
+            <div class="content">
+                <p>清廷成立"皇族内阁"，十三名内阁成员中满族九人，其中皇族七人。这彻底暴露了清廷"假立宪、真集权"的面目。你愤然写下"吾人民欲得良美政治，以救国亡，幸而睹新内阁，而新内阁若此，吾人民之希望绝矣。"。</p>
+                <p>同年4月，昔日港口一别的挚友<strong>林觉民</strong>，已在广州黄花岗起义中壮烈牺牲，你对着友人遗书《与妻书》痛哭失声。</p>
+            </div>
+            
+            <div class="scene-image-single">
+                <div class="image-item">
+                    <img src="https://img.cdn1.vip/i/6929031e5b5b0_1764295454.webp" alt="与妻书" title="与妻书" onerror="handleImageError(this)">
+                    <div class="image-placeholder" style="display:none;">与妻书</div>
+                    <div class="image-caption">与妻书</div>
+                </div>
+            </div>
+            
+            <!-- 移除了点击提示 -->
+            <button class="btn back-btn" onclick="goBack()">返回</button>
+        </div>
+        
+        <!-- 场景6 -->
+        <div id="scene6" class="scene hidden">
+            <h2 class="scene-title">【场景六：武昌，1911年秋】</h2>
+            <div class="content">
+                <p>四川保路运动风起云涌，你看准这是革命的契机。经过分析，你认为全国民心已变，革命时机成熟。</p>
+            </div>
+            
+            <div class="scene-image-single">
+                <div class="image-item">
+                    <img src="https://img.cdn1.vip/i/6929030c7b000_1764295436.webp" alt="四川保路运动" title="四川保路运动" onerror="handleImageError(this)">
+                    <div class="image-placeholder" style="display:none;">四川保路运动</div>
+                    <div class="image-caption">四川保路运动</div>
+                </div>
+            </div>
+            
+            <!-- 移除了点击提示 -->
+            <button class="btn back-btn" onclick="goBack()">返回</button>
+        </div>
+        
+        <!-- 场景7 -->
+        <div id="scene7" class="scene hidden">
+            <audio id="scene7-audio" preload="auto"><source src="https://s3plus.meituan.net/opapisdk/op_ticket_1_5673241091_1762235513537_qdqqd_od718e.m4a" type="audio/mpeg">您的浏览器不支持音频元素。</audio>
+            
+            <h2 class="scene-title">【场景七：1911年10月10日，武昌】</h2>
+            <div class="content">
+                <p>起义爆发！你与其他同志里应外合，起义成功。湖北军政府成立，推举黎元洪为都督。随后两月，你欣喜地看到全国多省相继独立。</p>
+                <p>胜利的喜悦让你充满希望，你在日记中写道："共和之曙光已现，吾辈当乘胜追击，扫清寰宇，建立真正之民国！"</p>
+            </div>
+            
+            <div class="scene-image-single">
+                <div class="image-item">
+                    <img src="https://img.cdn1.vip/i/69290ca7ec87b_1764297895.webp" alt="辛亥革命形势图" title="辛亥革命形势图" onerror="handleImageError(this)">
+                    <div class="image-placeholder" style="display:none;">辛亥革命形势图</div>
+                    <div class="image-caption">辛亥革命形势图</div>
+                </div>
+            </div>
+            
+            <!-- 移除了点击提示 -->
+            <button class="btn back-btn" onclick="goBack()">返回</button>
+        </div>
+        
+        <!-- 场景8 -->
+        <div id="scene8" class="scene hidden">
+            <audio id="scene8-audio" preload="auto"><source src="https://s3plus.meituan.net/opapisdk/op_ticket_1_5673241091_1762235608606_qdqqd_u67utr.m4a" type="audio/mpeg">您的浏览器不支持音频元素。</audio>
+            
+            <h2 class="scene-title">【场景八：黎明前的黑暗】</h2>
+            <div class="content">
+                <p>革命形势看似一片大好，然而危机四伏。袁世凯在英国等列强支持下，奉清政府命率军南下。北洋军装备精良，训练有素，攻势凶猛。</p>
+                <p>你随革命军坚守汉阳，与北洋军展开激烈巷战。在炮火连天的战场上，你仍然坚信革命必将胜利，共和必将实现。</p>
+                <p>11月25日夜，战况愈发激烈。你在战壕中借着微弱的烛光，给战友李知远写下绝笔信：</p>
+            </div>
+            
+            <div class="letter">
+                <p>知远吾友：</p>
+                <p>此为弟最后亲笔。</p>
+                <p>满虏不灭，中国必亡。事已至此，唯以死报国。</p>
+                <p>国家苟日臻富强，则吾虽死犹生也。</p>
+                <p>家中老母，望兄代为照拂。临书仓促，不尽所言。</p>
+                <p>启明绝笔</p>
+            </div>
+            
+            <!-- 移除了点击提示 -->
+            <button class="btn back-btn" onclick="goBack()">返回</button>
+        </div>
+        
+        <!-- 场景9 -->
+        <div id="scene9" class="scene hidden">
+            <audio id="scene9-audio" preload="auto"><source src="https://s3plus.meituan.net/opapisdk/op_ticket_1_5677168484_1762235730892_qdqqd_kdl7e3.m4a" type="audio/mpeg">您的浏览器不支持音频元素。</audio>
+            
+            <h2 class="scene-title">【场景九：血沃江城 · 1911年11月27日】</h2>
+            <div class="scene-content">
+                <p>硝烟笼罩汉阳街头，革命军与北洋军展开惨烈巷战。你率领残部死守阵地，身中数弹，鲜血浸透军装。为掩护最后几名战友撤离，你引爆身旁炸药，与冲上来的清军同归于尽。</p>
+                <p>倒在断壁残垣间，你用尽最后力气低语：</p>
+                <div class="scene-dialogue">
+                    "觉民兄…吾今赴汝之约矣…"<br>
+                    "共和…必成…"<br>
+                    "死得…其所…"
+                </div>
+                <p>目光望向武昌城楼方向，你嘴角带着一丝笑意，缓缓闭上双眼。</p>
+            </div>
+            
+            <!-- 移除了点击提示 -->
+            <button class="btn back-btn" onclick="goBack()">返回</button>
+        </div>
+        
+        <!-- 场景十 -->
+        <div id="scene10" class="scene hidden">
+            <h2 class="scene-title">【场景十：墓前 · 1912年春】</h2>
+            <div class="scene-content">
+                <p>清明时节，战友李知远站在你的墓前。</p>
+                <p>"启明兄，我来了。"他的声音沙哑而哽咽,"那场战争结束了。"</p>
+                <p>他深吸一口气，努力让自己的语气显得振奋一些："我们成功了！清帝退位了！延续了两千多年的帝制，结束了！我们建立了中华民国，现在是共和的时代了！"</p>
+                <p>然而，话语在此停顿，他脸上的悲恸再也无法掩饰，声音低沉下去，充满了无尽的苦涩："但是……启明兄，我们……我们被骗了……"他的眼泪终于落下："革命的果实，被袁世凯那个奸贼窃取了！孙中山先生被迫让位，袁世凯成了临时大总统……但此为现实之选，能免再起战祸、速定共和。如今，吾等只能寄希望于制度可以约束袁氏了......"</p>
+            </div>
+            
+            <div class="scene-images-vertical">
+                <div class="image-item">
+                    <img src="https://img.cdn1.vip/i/6929031ecd35b_1764295454.webp" alt="中华民国临时大总统选举会合影" title="中华民国临时大总统选举会合影" onerror="handleImageError(this)">
+                    <div class="image-placeholder" style="display:none;"></div>
+                    <div class="image-caption">中华民国临时大总统选举会合影</div>
+                </div>
+                <div class="image-item">
+                    <img src="https://img.cdn1.vip/i/6929031f253b8_1764295455.webp" alt="袁世凯就任临时大总统后与北洋将领合影" title="袁世凯就任临时大总统后与北洋将领合影" onerror="handleImageError(this)">
+                    <div class="image-placeholder" style="display:none;"></div>
+                    <div class="image-caption">袁世凯就任临时大总统后与北洋将领合影</div>
+                </div>
+            </div>
+            
+            <!-- 移除了点击提示 -->
+            <button class="btn back-btn" onclick="goBack()">返回</button>
+        </div>
+        
+        <!-- 场景十一 -->
+        <div id="scene11" class="scene hidden">
+            <h2 class="scene-title">【场景十一：金陵的沉思】</h2>
+            <div class="content">
+                <p>在帝国主义压力和内部妥协倾向影响下，孙中山被迫同意在清帝退位后让位于袁世凯。1912年2月12日，清帝颁布退位诏书。2月15日，临时参议院选举袁世凯为临时大总统。为防止袁世凯专权，3月11日，孙中山以临时大总统名义颁布了临时参议院制定的《中华民国临时约法》，希望用责任内阁制限制袁世凯的权力。</p>
+                <p>南京的城墙上，共和的旗帜已然升起，但前路依旧迷雾重重。林觉民牺牲了，夏启明牺牲了，无数的革命志士牺牲了，不知道这用无数鲜血换来的结果，是否就是他们期望的"光明世界"？</p>
+                <p>辛亥革命是成功还是失败？</p>
+            </div>
+            
+            <div class="reflection-options">
+                <div class="reflection-option" onclick="selectReflection('A')"><strong>A. 基本成功</strong></div>
+                <div class="reflection-option" onclick="selectReflection('B')"><strong>B. 既有成功也有失败</strong></div>
+                <div class="reflection-option" onclick="selectReflection('C')"><strong>C. 基本失败</strong></div>
+            </div>
+            
+            <button class="btn back-btn" onclick="goBack()">返回</button>
+        </div>
+        
+        <!-- 结局：乐观的革命者 -->
+        <div id="ending_optimist" class="scene hidden">
+            <div class="ending">
+                <div class="ending-title">【结局：乐观的革命者】</div>
+                <div class="content">
+                    <p>你认为辛亥革命推翻了延续两千多年的君主专制制度，建立了亚洲第一个共和国，传播了民主共和理念，是伟大的成功。</p>
+                    <div class="button-container">
+                        <button class="btn btn-small" onclick="showScene('final_chapter')">继续</button>
+                        <button class="btn btn-small" onclick="restartFrom('scene11')">重新选择</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 结局：理性的审视者 -->
+        <div id="ending_rational" class="scene hidden">
+            <div class="ending">
+                <div class="ending-title">【结局：理性的审视者】</div>
+                <div class="content">
+                    <p>你认为辛亥革命在政治制度层面取得了突破，但未能改变中国半殖民地半封建的社会性质，未能实现民族独立和人民解放。</p>
+                    <div class="button-container">
+                        <button class="btn btn-small" onclick="showScene('final_chapter')">继续</button>
+                        <button class="btn btn-small" onclick="restartFrom('scene11')">重新选择</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 结局：深刻的批判者 -->
+        <div id="ending_critic" class="scene hidden">
+            <div class="ending">
+                <div class="ending-title">【结局：深刻的批判者】</div>
+                <div class="content">
+                    <p>你认为辛亥革命虽然推翻了清王朝，但革命果实被袁世凯窃取，没有完成反帝反封建的历史任务，中国社会性质没有根本改变。</p>
+                    <div class="button-container">
+                        <button class="btn btn-small" onclick="showScene('final_chapter')">继续</button>
+                        <button class="btn btn-small" onclick="restartFrom('scene11')">重新选择</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 结局：革命先锋 -->
+        <div id="ending_revolutionary" class="scene hidden">
+            <div class="ending">
+                <div class="ending-title">【结局：革命先锋】</div>
+                <div class="content">
+                    <p>你加入了同盟会，更早地投身革命洪流，参与多次起义，人生轨迹彻底改变。</p>
+                    <div class="button-container">
+                        <button class="btn btn-small" onclick="restartFrom('scene1')">回到上一选择</button>
+                        <button class="btn btn-small" onclick="restartGame()">重新开始</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 结局：保守观望 -->
+        <div id="ending_observer" class="scene hidden">
+            <div class="ending">
+                <div class="ending-title">【结局：保守观望】</div>
+                <div class="content">
+                    <p>你选择了保全自身，在历史的巨变前停下了脚步。1911年10月10日，武昌起义的枪声在你耳边响起，你却只能蜷缩在家中，听着街上的呐喊与欢呼。你保全了性命，却永远活在对挚友的愧疚与对自己懦弱的悔恨之中，余生都在"如果当初……"的假设里徘徊。</p>
+                    <div class="button-container">
+                        <button class="btn btn-small" onclick="restartFrom('scene5')">回到上一选择</button>
+                        <button class="btn btn-small" onclick="restartGame()">重新开始</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 结局：笔墨干戈 -->
+        <div id="ending_ink" class="scene hidden">
+            <div class="ending">
+                <div class="ending-title">【结局：笔墨干戈】</div>
+                <div class="content">
+                    <p>当你还在书房里斟酌字句，试图用笔墨唤醒世人时，新军工程营的士兵们已用手中的枪炮发出了最振聋发聩的呐喊。起义成功了，但你却未能亲身参与核心行动，与开创共和的首功失之交臂。你的文章被刊载，但名字终究未能铭刻在时代的丰碑之上。</p>
+                    <div class="button-container">
+                        <button class="btn btn-small" onclick="restartFrom('scene6')">回到上一选择</button>
+                        <button class="btn btn-small" onclick="restartGame()">重新开始</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 终章：梦醒 · 1915年冬 -->
+        <div id="final_chapter" class="scene hidden">
+            <audio id="final_chapter-audio" preload="auto"><source src="https://s3plus.meituan.net/opapisdk/op_ticket_1_5673241091_1762235964143_qdqqd_umm695.m4a" type="audio/mpeg">您的浏览器不支持音频元素。</audio>
+            
+            <div class="final-chapter">
+                <div class="ending-title">【终章：梦醒 · 1915年冬】</div>
+                <div class="content">
+                    <p>大雪纷飞，李知远踉跄来到墓前，手中攥着"洪宪帝制"的号外。他在碑前静立良久，眼神透露着无奈和悲痛。</p>
+                    <p>"启明，国会散了，约法废了…如今连共和的招牌都不要了"他的声音由悲愤转向坚定,"辛亥革命推翻了龙椅，却没能撼动这千年沉疴。制度可以一夜建立，思想却需要一代代人革新。"</p>
+                    <p>他将一束梅花放在墓前："旧路已绝，但这不是终结，是新的开始。"</p>
+                    <p>雪愈大，他的身影却挺得笔直，目光已望向远方的黑暗，那里正孕育着新的火种。</p>
+                </div>
+                
+                <!-- 移除了点击提示 -->
+                <button class="btn back-btn" onclick="goBack()">返回</button>
+            </div>
+        </div>
+        
+        <!-- 总结页 -->
+        <div id="summary" class="scene hidden">
+            <div class="summary-page">
+                <h2 class="summary-title">历史沉思</h2>
+                <div class="content">
+                    <p>辛亥革命开始了比较完全意义上的反帝反封建的民族民主革命。这次革命推翻了清王朝统治，结束了中国两千多年的君主专制制度，建立起中国历史上从来不曾有过的共和政体，传播了民主共和理念，推动了中华民族思想解放，促使社会经济、思想文化和社会风俗等方面发生新的变化，冲破了封建主义的藩篱，打击了帝国主义在华势力，为民族资本主义的发展创造了有利条件。</p>
+                    <p>但是，辛亥革命并没有解决近代中国社会的根本矛盾，没有完成民族独立、人民解放的历史任务。它缺乏一个能够提出科学的革命纲领、能够发动广大民众，以及组织严密的革命政党的领导，这些是辛亥革命的历史局限。</p>
+                </div>
+                
+                <!-- 参考文献部分 -->
+                <div class="references">
+                    <h3 class="references-title">参考文献</h3>
+                    <div class="reference-list">
+                        <div class="reference-item">①　陈顺：《在华日媒对日本形象的宣传与维护》，硕士学位论文，南昌大学，2021年。</div>
+                        <div class="reference-item">②　尚小明：《辛亥南北议和演进与清帝退位诏书拟定及颁布》，《史林》2024年第1期。</div>
+                        <div class="reference-item">③　翁春萌：《武汉近代工业发展与城市形态变迁研究（1861-1937）》，博士学位论文，武汉大学历史系，2017年。</div>
+                        <div class="reference-item">④　张海鹏，徐蓝主编：《中外历史纲要（上）》，北京：人民教育出版社，2019年。</div>
+                        <div class="reference-item">⑤　张利鹏：《日本法政大学速成科的办学特色和对清末法政改革的影响》，硕士学位论文，中央民族大学，2016年。</div>
+                    </div>
+                </div>
+                
+                <div class="button-container">
+                    <button class="btn btn-small" onclick="goBack()">返回上一页</button>
+                    <button class="btn btn-small" onclick="restartGame()">重新开始游戏</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>《启明：1905-1912》</p>
+        </div>
+    </div>
+
+    <script>
+        // 游戏状态记录
+        const gameState = {
+            currentScene: 'cover',
+            history: [],
+            progress: 0,
+            audioEnabled: true
+        };
+        
+        // 音频元素和定时器
+        const audios = {
+            intro: document.getElementById('intro-audio'),
+            scene3: document.getElementById('scene3-audio'),
+            scene7: document.getElementById('scene7-audio'),
+            scene8: document.getElementById('scene8-audio'),
+            scene9: document.getElementById('scene9-audio'),
+            finalChapter: document.getElementById('final_chapter-audio')
+        };
+        
+        const audioTimers = {};
+        
+        // 显示指定场景
+        function showScene(sceneId) {
+            stopAllAudio();
+            
+            // 隐藏所有场景
+            document.querySelectorAll('.scene').forEach(scene => {
+                scene.classList.add('hidden');
+                scene.classList.remove('active');
+            });
+            
+            // 显示目标场景
+            const targetScene = document.getElementById(sceneId);
+            targetScene.classList.remove('hidden');
+            
+            setTimeout(() => targetScene.classList.add('active'), 10);
+            
+            // 记录历史
+            if (gameState.currentScene !== sceneId && sceneId !== 'cover') {
+                gameState.history.push(gameState.currentScene);
+                gameState.currentScene = sceneId;
+            } else {
+                gameState.currentScene = sceneId;
+            }
+            
+            updateProgressBar(sceneId);
+            updateTimeline(sceneId);
+            setupSceneInteractions(sceneId);
+            if (gameState.audioEnabled) playSceneAudio(sceneId);
+            
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // 播放场景音频
+        function playSceneAudio(sceneId) {
+            const audio = audios[sceneId] || audios[sceneId.replace('scene', 'scene')];
+            
+            if (audio) {
+                const playPromise = audio.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        audioTimers[sceneId] = setTimeout(() => {
+                            audio.pause();
+                            audio.currentTime = 0;
+                        }, 40000);
+                    }).catch(console.error);
+                }
+            }
+        }
+        
+        // 停止所有音频
+        function stopAllAudio() {
+            Object.values(audios).forEach(audio => {
+                if (audio && !audio.paused) {
+                    audio.pause();
+                    audio.currentTime = 0;
+                }
+            });
+            
+            Object.keys(audioTimers).forEach(key => {
+                clearTimeout(audioTimers[key]);
+                delete audioTimers[key];
+            });
+        }
+        
+        // 切换音频状态
+        function toggleAudio() {
+            gameState.audioEnabled = !gameState.audioEnabled;
+            const audioControl = document.querySelector('.audio-control');
+            
+            if (gameState.audioEnabled) {
+                audioControl.classList.remove('muted');
+                audioControl.textContent = '♪';
+                // 重新播放当前场景音频
+                playSceneAudio(gameState.currentScene);
+            } else {
+                audioControl.classList.add('muted');
+                audioControl.textContent = '🔇';
+                stopAllAudio();
+            }
+        }
+        
+        // 更新进度条
+        function updateProgressBar(sceneId) {
+            const progressMap = {
+                'cover': 0, 'intro': 0,
+                'scene1': 10, 'scene2': 20, 'scene3': 30, 'scene4': 40,
+                'scene5': 50, 'scene6': 60, 'scene7': 70, 'scene8': 80,
+                'scene9': 90, 'scene10': 100, 'scene11': 100,
+                'final_chapter': 100, 'summary': 100
+            };
+            
+            gameState.progress = progressMap[sceneId] || 100;
+            document.getElementById('global-progress').style.width = `${gameState.progress}%`;
+        }
+        
+        // 更新时间线
+        function updateTimeline(sceneId) {
+            const markers = document.querySelectorAll('.timeline-marker');
+            markers.forEach(marker => marker.classList.remove('active'));
+            
+            const sceneToYear = {
+                'scene1': 0, 'scene2': 1, 'scene3': 2, 'scene4': 3,
+                'scene5': 4, 'scene6': 5, 'scene7': 6, 'scene8': 7,
+                'scene9': 8, 'scene10': 9, 'scene11': 9,
+                'final_chapter': 9, 'summary': 9
+            };
+            
+            const markerIndex = sceneToYear[sceneId];
+            if (markerIndex !== undefined && markers[markerIndex]) {
+                markers[markerIndex].classList.add('active');
+            }
+        }
+        
+        // 设置场景交互
+        function setupSceneInteractions(sceneId) {
+            setTimeout(() => {
+                const sceneElement = document.getElementById(sceneId);
+                if (!sceneElement) return;
+                
+                const modalScenes = ['scene1', 'scene4', 'scene5', 'scene6'];
+                const simpleModalScenes = ['scene2', 'scene3', 'scene7', 'scene8', 'scene9', 'scene10', 'final_chapter'];
+                
+                if (modalScenes.includes(sceneId)) {
+                    sceneElement.addEventListener('click', () => showModal(sceneId + '-modal'));
+                } else if (simpleModalScenes.includes(sceneId)) {
+                    sceneElement.addEventListener('click', () => showSimpleModal(sceneId + '-modal'));
+                }
+            }, 500);
+        }
+        
+        // 弹窗操作
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                const sceneId = modalId.replace('-modal', '');
+                document.getElementById(sceneId).removeEventListener('click', () => showModal(modalId));
+            }
+        }
+        
+        function showSimpleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                const sceneId = modalId.replace('-modal', '');
+                document.getElementById(sceneId).removeEventListener('click', () => showSimpleModal(modalId));
+            }
+        }
+        
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.remove('active');
+        }
+        
+        function closeSimpleModal(modalId) {
+            closeModal(modalId);
+        }
+        
+        // 处理选项选择
+        function selectOption(sceneId, option) {
+            closeModal(sceneId + '-modal');
+            
+            const actions = {
+                scene1: {
+                    'A': () => showScene('ending_revolutionary'),
+                    'B': () => showScene('scene2')
+                },
+                scene4: {
+                    'A': () => showScene('scene5'),
+                    'B': () => showScene('scene5')
+                },
+                scene5: {
+                    'A': () => showScene('scene6'),
+                    'B': () => showScene('ending_observer')
+                },
+                scene6: {
+                    'A': () => showScene('scene7'),
+                    'B': () => showScene('ending_ink')
+                }
+            };
+            
+            if (actions[sceneId] && actions[sceneId][option]) {
+                actions[sceneId][option]();
+            }
+        }
+        
+        // 处理简单选项选择
+        function selectSimpleOption(sceneId) {
+            closeSimpleModal(sceneId + '-modal');
+            
+            const nextScene = {
+                scene2: 'scene3', scene3: 'scene4', scene7: 'scene8',
+                scene8: 'scene9', scene9: 'scene10', scene10: 'scene11',
+                final_chapter: 'summary'
+            }[sceneId];
+            
+            if (nextScene) showScene(nextScene);
+        }
+        
+        // 处理反思选择
+        function selectReflection(option) {
+            const endings = {
+                'A': 'ending_optimist',
+                'B': 'ending_rational',
+                'C': 'ending_critic'
+            };
+            
+            if (endings[option]) showScene(endings[option]);
+        }
+        
+        // 返回上一页
+        function goBack() {
+            if (gameState.history.length > 0) {
+                const previousScene = gameState.history.pop();
+                showScene(previousScene);
+            }
+        }
+        
+        // 前进到下一页
+        function goForward() {
+            const nextScenes = {
+                'cover': 'intro',
+                'intro': 'scene1',
+                'scene1': 'scene2',
+                'scene2': 'scene3',
+                'scene3': 'scene4',
+                'scene4': 'scene5',
+                'scene5': 'scene6',
+                'scene6': 'scene7',
+                'scene7': 'scene8',
+                'scene8': 'scene9',
+                'scene9': 'scene10',
+                'scene10': 'scene11',
+                'ending_optimist': 'final_chapter',
+                'ending_rational': 'final_chapter',
+                'ending_critic': 'final_chapter',
+                'final_chapter': 'summary'
+            };
+            
+            const nextScene = nextScenes[gameState.currentScene];
+            if (nextScene) showScene(nextScene);
+        }
+        
+        // 从指定场景重新开始
+        function restartFrom(sceneId) {
+            const index = gameState.history.indexOf(sceneId);
+            if (index !== -1) {
+                gameState.history = gameState.history.slice(0, index);
+            }
+            showScene(sceneId);
+        }
+        
+        // 重新开始游戏
+        function restartGame() {
+            Object.assign(gameState, {
+                currentScene: 'cover',
+                history: [],
+                progress: 0
+            });
+            
+            const cover = document.getElementById('cover');
+            cover.style.display = 'flex';
+            bindCoverClickEvent();
+            showScene('cover');
+        }
+        
+        // 封面页点击事件
+        function bindCoverClickEvent() {
+            const cover = document.getElementById('cover');
+            const handler = () => {
+                cover.style.display = 'none';
+                showScene('intro');
+            };
+            
+            cover.removeEventListener('click', handler);
+            cover.addEventListener('click', handler);
+        }
+        
+        // 图片加载错误处理
+        function handleImageError(img) {
+            img.style.display = 'none';
+            const placeholder = img.nextElementSibling;
+            if (placeholder && placeholder.classList.contains('image-placeholder')) {
+                placeholder.style.display = 'block';
+            }
+        }
+        
+        // 初始化游戏
+        window.onload = function() {
+            bindCoverClickEvent();
+            
+            document.querySelectorAll('img').forEach(img => {
+                img.addEventListener('error', function() {
+                    handleImageError(this);
+                });
+            });
+            
+            // 添加键盘快捷键
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') goBack();
+                if (e.key === 'ArrowRight') goForward();
+                if (e.key === 'Escape') {
+                    const activeModal = document.querySelector('.modal-overlay.active, .simple-modal-overlay.active');
+                    if (activeModal) {
+                        const modalId = activeModal.id;
+                        closeModal(modalId);
+                    }
+                }
+            });
+            
+            // 初始化时间线
+            updateTimeline('cover');
+        };
+    </script>
+</body>
+</html>
